@@ -1,0 +1,412 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="es"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;PET BUTTON — Preparación Automática 2×2"&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--bg: #0f172a; --panel: #1e293b; --card: #111827; --text: #f8fafc;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--muted: #94a3b8; --accent: #06b6d4; --ok: #22c55e; --warn: #f59e0b; --err: #ef4444;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>* { box-sizing: border-box; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>header { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; padding: 14px 20px; background: var(--panel); border-bottom: 1px solid #334155; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.grid { display: grid; grid-template-columns: 360px 1fr; gap: 16px; padding: 16px; max-width: 1440px; margin: 0 auto; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.box { background: var(--panel); border: 1px solid #334155; border-radius: 12px; padding: 14px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>h2 { margin: 0 0 10px; font-size: 15px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button, select, input[type="file"] { font: inherit; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button { background: var(--accent); color: #06283d; border: 0; border-radius: 8px; padding: 8px 12px; font-weight: 700; cursor: pointer; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button.sec { background: #334155; color: var(--text); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button.ok { background: var(--ok); color: #052e16; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button:disabled { opacity: .45; cursor: not-allowed; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.preview-wrap { position: relative; width: 300px; height: 300px; margin: 10px auto; background: #000; border-radius: 8px; overflow: hidden; border: 2px solid #475569; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>canvas#editorCanvas { width: 100%; height: 100%; display: block; cursor: grab; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.ok-b { background: rgba(34,197,94,.2); color: #86efac; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.warn-b { background: rgba(245,158,11,.2); color: #fde68a; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.order-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px; border-radius: 8px; background: var(--card); border: 1px solid #334155; margin-bottom: 8px; font-size: 13px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.sheet-preview { display: flex; flex-direction: column; gap: 16px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.page { width: 100%; max-width: 960px; aspect-ratio: 11 / 8.5; background: #fff; color: #000; position: relative; border-radius: 6px; box-shadow: 0 10px 30px rgba(0,0,0,.45); overflow: hidden; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.sheet-grid { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); padding: 5.5% 6%; gap: 2%; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.cell { position: relative; border: 1px dashed #dc2626; display: flex; align-items: center; justify-content: center; overflow: hidden; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.cell .safe { position: absolute; width: 82.6%; height: 82.6%; border: 1px solid rgba(6,182,212,.85); pointer-events: none; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.cell img { width: 100%; height: 100%; object-fit: cover; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>label { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>input[type="range"] { width: 100%; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media print {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>body { background: #fff; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>header, .grid &gt; .box:first-child, .no-print { display: none !important; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.grid { display: block; padding: 0; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.page { max-width: none; width: 11in; height: 8.5in; aspect-ratio: auto; box-shadow: none; page-break-after: always; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>@page { size: letter landscape; margin: 0; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;header&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;strong&gt;PET BUTTON&lt;/strong&gt; · Preparación Automática (2×2" visible · 2.4199×2.4199" corte · 5.33 mm doblez)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="row no-print" style="margin:0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="sec" onclick="window.print()"&gt;Imprimir 100%&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button onclick="exportPDF()"&gt;Exportar PDF (11×8.5")&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="box"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2&gt;1. Nueva Orden y Fotos&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label style="flex:1"&gt;Paquete</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;select id="packSize"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="4"&gt;4 imanes&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="6"&gt;6 imanes&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="9"&gt;9 imanes&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="12" selected&gt;12 imanes&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label style="flex:2"&gt;Cliente / Orden</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input id="orderName" type="text" value="ORD-101 · Luna" style="padding:7px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input id="fileInput" type="file" accept=".jpg,.jpeg,.png,.heic,image/jpeg,image/png,image/heic" multiple /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2&gt;2. Editor 1:1 y Aprobación&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="preview-wrap"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;canvas id="editorCanvas" width="600" height="600"&gt;&lt;/canvas&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="row" id="qualityBar"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label style="flex:1"&gt;Zoom &lt;input id="zoom" type="range" min="1" max="3" step="0.02" value="1" /&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label style="flex:1"&gt;Rotar &lt;input id="rot" type="range" min="-180" max="180" step="1" value="0" /&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="sec" onclick="centerPhoto()"&gt;Centrar&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="sec" onclick="toggleAutoEnhance()" id="autoBtn"&gt;Auto-mejora: OFF&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="ok" onclick="approveCurrent()"&gt;Aprobar foto&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2&gt;3. Administración de Órdenes (Combinar)&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="ordersList"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button onclick="buildSheetsFromSelected()" style="width:100%"&gt;Generar hojas combinadas (máx. 12/hoja)&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="box"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="row" style="justify-content:space-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 style="margin:0"&gt;Vista Previa de Hojas (Carta 11×8.5" · 4×3)&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span id="sheetStats" style="font-size:12px;color:var(--muted)"&gt;0 hojas&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="sheetsContainer" class="sheet-preview"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const SPEC = {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>paperW: 11, paperH: 8.5,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cutIn: 2.4199,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>visibleIn: 2.0,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>bleedMm: 5.33,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cols: 4, rows: 3, perPage: 12,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>minPx: 1200, minDpi: 300</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const state = {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>orders: [],</p>
+<p class="p1"><span class="Apple-converted-space">      </span>activeOrderId: null,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>activePhotoIdx: 0,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>sheets: []</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const canvas = document.getElementById('editorCanvas');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const ctx = canvas.getContext('2d');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let dragging = false, lastX = 0, lastY = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function createOrder() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const pack = Number(document.getElementById('packSize').value);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const name = document.getElementById('orderName').value.trim() || `ORD-${state.orders.length + 1}`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const order = {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: crypto.randomUUID(),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>name,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>pack,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>selected: true,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>photos: []</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.orders.push(order);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.activeOrderId = order.id;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.activePhotoIdx = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderOrders();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('fileInput').addEventListener('change', async (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const files = Array.from(e.target.files || []);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!files.length) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!state.activeOrderId) createOrder();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const order = state.orders.find(o =&gt; o.id === state.activeOrderId);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>for (const file of files) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (/heic/i.test(file.name) &amp;&amp; file.type !== 'image/jpeg' &amp;&amp; file.type !== 'image/png') {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>alert(`HEIC detectado (${file.name}): si tu navegador no lo decodifica nativamente, conviértelo a JPG/PNG o integra heic2any.`);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const dataUrl = await readAsDataURL(file);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const img = await loadImage(dataUrl);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>order.photos.push({</p>
+<p class="p1"><span class="Apple-converted-space">          </span>name: file.name,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>src: dataUrl,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>w: img.naturalWidth,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>h: img.naturalHeight,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>zoom: 1,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>rot: 0,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>ox: 0,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>oy: 0,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>autoEnhance: false,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>approved: false,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>bakedDataUrl: null</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.activePhotoIdx = Math.max(0, order.photos.length - files.length);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderOrders();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>syncControls();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>drawEditor();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function readAsDataURL(file) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return new Promise((res, rej) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const r = new FileReader();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>r.onload = () =&gt; res(r.result);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>r.onerror = rej;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>r.readAsDataURL(file);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function loadImage(src) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return new Promise((res, rej) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const img = new Image();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>img.onload = () =&gt; res(img);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>img.onerror = rej;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>img.src = src;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function getActivePhoto() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const order = state.orders.find(o =&gt; o.id === state.activeOrderId);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!order || !order.photos.length) return null;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return { order, photo: order.photos[state.activePhotoIdx] || order.photos[0] };</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function syncControls() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const cur = getActivePhoto();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!cur) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('zoom').value = cur.photo.zoom;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('rot').value = cur.photo.rot;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('autoBtn').textContent = `Auto-mejora: ${cur.photo.autoEnhance ? 'ON' : 'OFF'}`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>['zoom', 'rot'].forEach(id =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById(id).addEventListener('input', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const cur = getActivePhoto();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!cur) return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>cur.photo.zoom = Number(document.getElementById('zoom').value);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>cur.photo.rot = Number(document.getElementById('rot').value);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>cur.photo.approved = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>drawEditor();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function centerPhoto() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const cur = getActivePhoto();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!cur) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cur.photo.ox = 0; cur.photo.oy = 0; cur.photo.rot = 0; cur.photo.zoom = 1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>syncControls();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>drawEditor();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function toggleAutoEnhance() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const cur = getActivePhoto();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!cur) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cur.photo.autoEnhance = !cur.photo.autoEnhance;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cur.photo.approved = false;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>syncControls();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>drawEditor();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>canvas.addEventListener('pointerdown', e =&gt; { dragging = true; lastX = e.clientX; lastY = e.clientY; });</p>
+<p class="p1"><span class="Apple-converted-space">    </span>window.addEventListener('pointerup', () =&gt; dragging = false);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>window.addEventListener('pointermove', e =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!dragging) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const cur = getActivePhoto();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!cur) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cur.photo.ox += (e.clientX - lastX) * 2;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cur.photo.oy += (e.clientY - lastY) * 2;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>lastX = e.clientX; lastY = e.clientY;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cur.photo.approved = false;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>drawEditor();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function drawEditor() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.clearRect(0, 0, canvas.width, canvas.height);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const cur = getActivePhoto();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const bar = document.getElementById('qualityBar');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!cur) { bar.innerHTML = ''; return; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const { photo } = cur;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const img = await loadImage(photo.src);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.save();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.translate(canvas.width / 2 + photo.ox, canvas.height / 2 + photo.oy);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.rotate((photo.rot * Math.PI) / 180);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const baseScale = Math.max(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight) * photo.zoom;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (photo.autoEnhance) ctx.filter = 'contrast(1.08) saturate(1.08) brightness(1.04)';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.drawImage(img, (-img.naturalWidth * baseScale) / 2, (-img.naturalHeight * baseScale) / 2, img.naturalWidth * baseScale, img.naturalHeight * baseScale);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.restore();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Área de doblado (5.33 mm por lado ≈ 8.7% en 61.46 mm)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const bleedRatio = SPEC.bleedMm / 61.46;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const bleedPx = canvas.width * bleedRatio;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.strokeStyle = 'rgba(239,68,68,.9)';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.lineWidth = 3;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.strokeRect(bleedPx, bleedPx, canvas.width - bleedPx * 2, canvas.height - bleedPx * 2);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Zona segura interior (aviso de borde)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const safePad = bleedPx + 18;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.setLineDash([8, 6]);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.strokeStyle = 'rgba(250,204,21,.85)';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.strokeRect(safePad, safePad, canvas.width - safePad * 2, canvas.height - safePad * 2);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.setLineDash([]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const effDpi = Math.round(Math.min(photo.w, photo.h) / (SPEC.cutIn * photo.zoom));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const lowRes = photo.w &lt; SPEC.minPx || photo.h &lt; SPEC.minPx || effDpi &lt; SPEC.minDpi;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const edgeWarn = Math.abs(photo.ox) &gt; 70 || Math.abs(photo.oy) &gt; 70;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>bar.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="badge ${lowRes ? 'warn-b' : 'ok-b'}"&gt;${photo.w}×${photo.h}px · ~${effDpi} DPI ${lowRes ? '(Baja resolución)' : '(OK)'}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>${edgeWarn ? '&lt;span class="badge warn-b"&gt;Revisa bordes: posible recorte importante&lt;/span&gt;' : ''}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="badge ${photo.approved ? 'ok-b' : 'warn-b'}"&gt;${photo.approved ? 'Aprobada' : 'Pendiente'}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function approveCurrent() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const cur = getActivePhoto();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!cur) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const out = document.createElement('canvas');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>out.width = 1200; out.height = 1200;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const octx = out.getContext('2d');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const img = await loadImage(cur.photo.src);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>octx.save();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>octx.translate(600 + cur.photo.ox * 2, 600 + cur.photo.oy * 2);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>octx.rotate((cur.photo.rot * Math.PI) / 180);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const scale = Math.max(1200 / img.naturalWidth, 1200 / img.naturalHeight) * cur.photo.zoom;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (cur.photo.autoEnhance) octx.filter = 'contrast(1.08) saturate(1.08) brightness(1.04)';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>octx.drawImage(img, (-img.naturalWidth * scale) / 2, (-img.naturalHeight * scale) / 2, img.naturalWidth * scale, img.naturalHeight * scale);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>octx.restore();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cur.photo.bakedDataUrl = out.toDataURL('image/jpeg', 0.95);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cur.photo.approved = true;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderOrders();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>drawEditor();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderOrders() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const el = document.getElementById('ordersList');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>el.innerHTML = state.orders.map(o =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="order-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label style="flex-direction:row;align-items:center;gap:6px;color:#fff"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="checkbox" ${o.selected ? 'checked' : ''} onchange="toggleOrder('${o.id}', this.checked)" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;&lt;strong&gt;${o.name}&lt;/strong&gt; (${o.pack} · ${o.photos.filter(p=&gt;p.approved).length}/${o.photos.length} aprob.)&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="sec" onclick="selectOrder('${o.id}')"&gt;Editar&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>`).join('') || '&lt;p style="font-size:12px;color:var(--muted)"&gt;Sube fotos para crear la primera orden.&lt;/p&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function toggleOrder(id, checked) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const o = state.orders.find(x =&gt; x.id === id);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (o) o.selected = checked;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function selectOrder(id) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.activeOrderId = id;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.activePhotoIdx = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderOrders();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>syncControls();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>drawEditor();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function buildSheetsFromSelected() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const pool = [];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>for (const o of state.orders.filter(x =&gt; x.selected)) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>for (const p of o.photos) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>pool.push({ orderName: o.name, src: p.bakedDataUrl || p.src, approved: p.approved });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.sheets = [];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>for (let i = 0; i &lt; pool.length; i += SPEC.perPage) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>state.sheets.push(pool.slice(i, i + SPEC.perPage));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderSheets();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderSheets() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const container = document.getElementById('sheetsContainer');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('sheetStats').textContent = `${state.sheets.length} hoja(s)`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>container.innerHTML = state.sheets.map((page, idx) =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="page"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="sheet-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>${page.map(item =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="cell" title="${item.orderName}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;img src="${item.src}" alt="${item.orderName}" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="safe"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`).join('')}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="position:absolute;bottom:6px;right:12px;font-size:10px;color:#64748b"&gt;Hoja ${idx + 1} · 100% Escala&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>`).join('');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function exportPDF() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!state.sheets.length) return alert('Genera al menos una hoja primero.');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const { jsPDF } = window.jspdf;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const doc = new jsPDF({ orientation: 'landscape', unit: 'in', format: [SPEC.paperW, SPEC.paperH] });</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const totalW = SPEC.cols * SPEC.cutIn;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const totalH = SPEC.rows * SPEC.cutIn;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const startX = (SPEC.paperW - totalW) / 2;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const startY = (SPEC.paperH - totalH) / 2;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>for (let p = 0; p &lt; state.sheets.length; p++) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (p &gt; 0) doc.addPage([SPEC.paperW, SPEC.paperH], 'landscape');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const page = state.sheets[p];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>for (let i = 0; i &lt; page.length; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const col = i % SPEC.cols;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const row = Math.floor(i / SPEC.cols);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const x = startX + col * SPEC.cutIn;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const y = startY + row * SPEC.cutIn;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>doc.addImage(page[i].src, 'JPEG', x, y, SPEC.cutIn, SPEC.cutIn);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>doc.setDrawColor(180, 0, 0);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>doc.setLineWidth(0.005);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>doc.rect(x, y, SPEC.cutIn, SPEC.cutIn);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>doc.save('PET-BUTTON-hojas-2x2.pdf');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
